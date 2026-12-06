@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ayush Kumar Singh — Data Engineer</title>
+<meta name="description" content="Ayush Kumar Singh, a Data Engineer building real-time and batch data platforms for fintech.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%23ff9f1c'/%3E%3Ctext%20x='32'%20y='43'%20font-size='30'%20font-weight='800'%20text-anchor='middle'%20fill='%231c1330'%20font-family='Arial%2Csans-serif'%3EAS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#ff9f1c">
+<link rel="canonical" href="https://undiscovered-genius.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ayush Kumar Singh">
+<meta property="og:title" content="Ayush Kumar Singh — Data Engineer">
+<meta property="og:description" content="Ayush Kumar Singh, a Data Engineer building real-time and batch data platforms for fintech.">
+<meta property="og:url" content="https://undiscovered-genius.github.io/portfolio/">
+<meta property="og:image" content="https://undiscovered-genius.github.io/portfolio/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ayush Kumar Singh — Data Engineer">
+<meta name="twitter:description" content="Ayush Kumar Singh, a Data Engineer building real-time and batch data platforms for fintech.">
+<meta name="twitter:image" content="https://undiscovered-genius.github.io/portfolio/images/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+<style>
+:root{
+  --bg:#efeaf7; --card:#fbf9ff; --ink:#1c1330; --muted:#5d5473; --line:#d9d0ea;
+  --accent:#ff9f1c; --accent-ink:#1c1330; --chip:#e4dcf3;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1424; --card:#182036; --ink:#f1eefb; --muted:#a9a4c2; --line:#2a3452;
+  --accent:#ffb347; --accent-ink:#1c1330; --chip:#222c48;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,92%);margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.1}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+section{padding:56px 0}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{font:800 24px var(--display);text-decoration:none;background:var(--accent);color:var(--accent-ink);width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.filters{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:999px;border:1px solid var(--line)}
+.filters button{font:500 15px var(--body);border:0;background:none;color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;align-items:center;gap:8px}
+.ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;font-size:16px}
+.ico:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px;border:2px solid var(--ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.btn.sm{padding:8px 20px;font-size:15px}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;letter-spacing:-.02em;margin-bottom:22px}
+.hero p{max-width:52ch;color:var(--muted);font-size:19px;margin-bottom:30px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn.ghost{background:none;color:var(--ink)}
+.photo{aspect-ratio:4/5;border-radius:36% 64% 42% 58% / 40% 38% 62% 60%;background:var(--accent);border:3px solid var(--ink);overflow:hidden;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* about bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.box h3{font-size:22px;margin-bottom:10px}
+.box p{color:var(--muted)}
+.b-bio{grid-column:span 4}
+.b-loc{grid-column:span 2;padding:0;overflow:hidden;position:relative;min-height:220px}
+.b-loc svg{position:absolute;inset:0;width:100%;height:100%}
+.b-loc span{position:absolute;left:16px;bottom:16px;background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-weight:700}
+.b-edu{grid-column:span 3}
+.hl{color:var(--ink)}
+.b-now{grid-column:span 3}
+.b-now ul{padding-left:20px;color:var(--muted)}
+.b-now li{margin-bottom:6px}
+.sub{font-weight:700;margin:34px 0 14px;font-family:var(--display);font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{list-style:none;background:var(--chip);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:500;font-size:15px}
+.chips.big li{background:var(--card);padding:12px 22px;font-size:17px;font-weight:700}
+
+/* work */
+.timeline{border-left:3px solid var(--ink);margin-left:8px;display:grid;gap:22px;padding-left:28px}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px}
+.job::before{content:"";position:absolute;left:-40px;top:30px;width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid var(--ink)}
+.job header{position:static;background:none;border:0;backdrop-filter:none;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:10px}
+.job h3{font-size:22px}
+.job time{color:var(--muted);font-weight:500}
+.job ul{padding-left:20px;color:var(--muted)}
+.job li{margin-bottom:6px}
+.job li b{color:var(--ink)}
+.hero .status{display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);font:500 15px/1.4 var(--body);padding:8px 18px;border-radius:20px;margin-bottom:22px}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.skill h4{font:700 17px var(--display);margin-bottom:10px}
+.skill .chips li{font-size:14px;padding:5px 12px}
+.life{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.play{display:flex;flex-direction:column;gap:14px}
+.play-top{display:flex;gap:16px;align-items:center}
+.play-top span{color:var(--muted)}
+.pbtn{flex:none;width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:var(--accent);color:var(--accent-ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.pbtn:hover{transform:translateY(-2px)}
+.yt-wrap{width:100%;height:204px;border-radius:16px;overflow:hidden;background:#000}
+.yt-wrap iframe{width:100%;height:100%;display:block;border:0}
+.play-actions{display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:500 14px var(--body);display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none}
+.pill:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.role{border-top:1px dashed var(--line);margin-top:16px;padding-top:16px}
+.role-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:8px}
+.role-head h4{font:700 19px var(--display)}
+.role-head time{color:var(--muted);font-weight:500}
+.role-sub{color:var(--muted);font-weight:500;margin-bottom:10px}
+.articles-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.feature{display:flex;flex-direction:column;justify-content:space-between;gap:16px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.feature:hover{border-color:var(--ink)}
+.feature h3{font-size:22px;margin:8px 0 10px}
+.feature p{color:var(--muted);margin-bottom:14px}
+.feature .tag{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.feature .btn{align-self:flex-start}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.proj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;gap:10px}
+.proj p{color:var(--muted);flex:1;font-size:16px}
+.proj .chips li{font-size:13px;padding:4px 12px}
+.proj a{font-weight:700}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.quote::before{content:"\201C";font:800 64px/0.6 var(--display);color:var(--accent);height:28px}
+.quote blockquote p{color:var(--ink);font-size:16px}
+.quote blockquote p+p{margin-top:10px}
+.who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.who .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);border:2px solid var(--ink);display:grid;place-items:center;font:700 16px var(--display)}
+.who a{font-weight:700;text-decoration:none}
+.who a:hover{text-decoration:underline}
+.who small{display:block;color:var(--muted);line-height:1.35;font-size:14px}
+.award{margin-top:18px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--ink);border-radius:24px;padding:22px 26px;display:flex;gap:16px;align-items:center}
+.award i{font-size:30px}
+
+/* contact */
+.contact{text-align:center;background:var(--ink);color:var(--bg);border-radius:40px;padding:64px 24px;margin:30px 0 0}
+.contact h2{margin-bottom:22px}
+.contact .chips{justify-content:center;margin-bottom:34px}
+.contact .chips li{background:transparent;border:1.5px solid color-mix(in srgb,var(--bg) 45%,transparent);color:var(--bg);font-size:17px}
+.contact .btn{border-color:var(--bg)}
+footer.foot{padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center;color:var(--muted)}
+footer.foot nav{display:flex;gap:20px}
+footer.foot a{text-decoration:none;font-weight:500}
+
+.chat-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:var(--accent);color:var(--accent-ink);font-size:24px;cursor:pointer;display:grid;place-items:center}
+.chat-fab:hover{transform:translateY(-2px)}
+.chat{position:fixed;right:20px;bottom:92px;z-index:60;width:min(360px,calc(100vw - 40px));height:min(580px,calc(100vh - 120px));background:var(--card);border:2px solid var(--ink);border-radius:24px;display:flex;flex-direction:column;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.chat-top img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--accent)}
+.chat-top small{display:block;font-weight:400;color:var(--muted);line-height:1.2}
+.chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:9px 14px;border-radius:18px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.msg.in{background:var(--chip);align-self:flex-start;border-bottom-left-radius:6px}
+.msg.out{background:#0a84ff;color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.msg a{font-weight:700}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.quick:empty{display:none}
+.quick button{flex:none;white-space:nowrap;font:500 13px var(--body);border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.quick button.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.quick button:hover{background:var(--accent);color:var(--accent-ink)}
+.chat-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;font:400 15px var(--body);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chat-form button{width:38px;height:38px;border-radius:50%;border:0;background:#0a84ff;color:#fff;cursor:pointer}
+[hidden]{display:none!important}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .photo{max-width:320px}
+  .b-bio,.b-loc,.b-edu,.b-now{grid-column:span 6}
+  .grid{grid-template-columns:1fr 1fr}
+  .articles-grid{grid-template-columns:1fr}
+  .tools .ico.soc{display:none}
+  .skills,.life{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .filters button{padding:8px 12px}
+  .btn.sm{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.dot{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Home">AS</a>
+    <div class="filters" role="group" aria-label="Filter sections">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="about" aria-pressed="false">About</button>
+      <button data-filter="work" aria-pressed="false">Work</button>
+    </div>
+    <div class="tools">
+      <a class="ico soc" href="https://www.linkedin.com/in/-ayush-kumar-singh/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
+      <a class="ico soc" href="https://github.com/undiscovered-genius" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
+      <a class="ico soc" href="mailto:ayushksingh7@gmail.com" aria-label="Email" target="_blank" rel="noopener"><i class="fas fa-envelope"></i></a>
+      <button class="ico" id="theme" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
+      <a class="btn sm" href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener">Resume</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <div class="status"><span class="dot"></span>Open to Data Engineer roles · Remote, hybrid or on-site</div>
+      <h1>Hi, I'm Ayush. I build data pipelines that keep fintech running.</h1>
+      <p>Data Engineer in Pune with 3.5+ years of experience in real-time streaming, AWS lakehouses and AI agents that work on top of company data.</p>
+      <div class="cta">
+        <a class="btn" href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="photo"><img src="images/profile.jpg" alt="Ayush Kumar Singh"></div>
+  </div>
+</section>
+
+<section id="about" data-group="about">
+  <div class="wrap">
+    <h2>Who is he?</h2>
+    <div class="bento">
+      <div class="box b-bio">
+        <h3>Senior Data Engineer at Bajaj Broking</h3>
+        <p>I started as a self-taught mobile developer and moved into data engineering during my internship at Bajaj Broking. Today I design change data capture pipelines, AWS data lakes with Hudi and Iceberg, PII and DPDP compliance controls, and Copilot agents that let teams ask questions of their data in plain language.</p>
+      </div>
+      <div class="box b-loc">
+        <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="300" height="220" fill="var(--chip)"/>
+          <g stroke="var(--line)" stroke-width="10" fill="none" stroke-linecap="round">
+            <path d="M-10 60 L120 90 L310 40"/><path d="M60 -10 L90 110 L70 230"/><path d="M-10 170 L200 150 L310 190"/><path d="M200 -10 L180 150 L230 230"/>
+          </g>
+          <path d="M150 62c-14 0-25 11-25 25 0 19 25 43 25 43s25-24 25-43c0-14-11-25-25-25z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3"/>
+          <circle cx="150" cy="87" r="8" fill="var(--ink)"/>
+        </svg>
+        <span><i class="fas fa-map-marker-alt"></i> Pune, India</span>
+      </div>
+      <div class="box b-edu">
+        <h3>Education</h3>
+        <p><b>Symbiosis Institute of Technology</b><br>B.Tech in Computer Science and Engineering, 2019 to 2023<br><b class="hl">Honours in Data Science</b></p>
+      </div>
+      <div class="box b-now">
+        <h3>What I'm working on</h3>
+        <ul>
+          <li>Copilot agents that answer questions from Power BI data</li>
+          <li>Real-time CDC pipelines on Kafka</li>
+          <li>AI agents that watch ETL pipelines on AWS</li>
+        </ul>
+      </div></div>
+
+    <h3 class="sub">Achievements</h3>
+    <div class="award"><i class="fas fa-trophy"></i><div><b>Super Heroes Award, Bajaj Broking.</b> Recognised for consistently exceeding expectations and delivering exceptional value.</div></div>
+
+    <h3 class="sub">What colleagues say</h3>
+    <div class="quotes">
+      <figure class="quote">
+        <blockquote>
+          <p>I had the pleasure of working with Ayush on multiple projects, and he consistently impressed me with his strong data engineering skills and problem-solving mindset. He’s reliable, detail-oriented, and always ready to support the team.</p>
+          <p>One of his key contributions was optimizing a critical data pipeline, which significantly improved performance. Ayush is a great team player and brings real value to any project he’s part of. I highly recommend him.</p>
+        </blockquote>
+        <figcaption class="who">
+          <span class="av" aria-hidden="true">HY</span>
+          <div>
+            <a href="https://www.linkedin.com/in/harish-yarlagadda/" target="_blank" rel="noopener">Harish Yarlagadda</a>
+            <small>AI Decision Scientist, Accenture Strategy &amp; Consulting<br>Former colleague, Data Engineer at Bajaj Broking</small>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">Skills</h3>
+    <div class="skills">
+      <div class="skill"><h4>Data Engineering &amp; Streaming</h4><ul class="chips"><li>Apache Kafka</li><li>Change Data Capture (CDC)</li><li>Real-time streaming pipelines</li><li>Batch pipelines</li><li>Data modeling</li></ul></div>
+      <div class="skill"><h4>AWS &amp; Cloud</h4><ul class="chips"><li>AWS</li><li>S3</li><li>Glue</li><li>Lambda</li><li>API Gateway</li><li>SNS</li><li>Athena</li><li>KMS</li><li>IAM</li><li>EventBridge</li></ul></div>
+      <div class="skill"><h4>Lakehouse &amp; Frameworks</h4><ul class="chips"><li>Apache Hudi</li><li>Apache Iceberg</li><li>Apache Spark</li><li>Parquet</li><li>Docker</li><li>Jupyter</li></ul></div>
+      <div class="skill"><h4>Databases</h4><ul class="chips"><li>MSSQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Elasticsearch</li><li>Redis</li></ul></div>
+      <div class="skill"><h4>Languages</h4><ul class="chips"><li>Python</li><li>PySpark</li><li>Go</li><li>R</li></ul></div>
+      <div class="skill"><h4>Machine Learning &amp; AI</h4><ul class="chips"><li>AI agents</li><li>Microsoft Fabric agent</li><li>TensorFlow</li><li>PyTorch</li><li>Scikit-learn</li><li>Keras</li><li>XGBoost</li><li>Deep learning</li></ul></div>
+      <div class="skill"><h4>Monitoring &amp; Tools</h4><ul class="chips"><li>Grafana</li><li>Fluentd</li><li>Elasticsearch</li><li>NGINX</li><li>Git</li></ul></div>
+      <div class="skill"><h4>Soft Skills</h4><ul class="chips"><li>Cross-functional collaboration</li><li>Problem solving</li><li>Stakeholder communication</li><li>Technical leadership</li></ul></div>
+    </div>
+
+    <h3 class="sub">Where I've worked and studied</h3>
+    <ul class="chips big">
+      <li><i class="fas fa-building"></i>&nbsp; Bajaj Broking</li><li><i class="fas fa-building"></i>&nbsp; Persistent Systems</li><li><i class="fas fa-graduation-cap"></i>&nbsp; Symbiosis Institute of Technology</li>
+    </ul>
+
+    <h3 class="sub">When I'm not building pipelines</h3>
+    <div class="life">
+      <div class="box">
+        <h3>Off the clock</h3>
+        <ul class="chips"><li>🎮 PC and PS5 games</li><li>⚡ Harry Potter books</li><li>⚽ Football</li><li>🏸 Badminton</li></ul>
+      </div>
+      <div class="box play">
+        <div class="play-top">
+          <button class="pbtn" id="p-toggle" type="button" aria-label="Play a random song"><i class="fas fa-play"></i></button>
+          <div><b>Gaane</b><br><span id="np" aria-live="polite">My playlist on YouTube Music. Play it while you scroll. Press play for a random song from my playlist.</span></div>
+        </div>
+        <div class="yt-wrap" id="yt-wrap" hidden><div id="yt"></div></div>
+        <div class="play-actions">
+          <button class="pill" id="p-next" type="button" hidden><i class="fas fa-random"></i> Another song</button>
+          <a class="pill" href="https://music.youtube.com/playlist?list=PLw92K5MHyi9FZ7uSeS-VPALfrCvuWwRyI" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Open playlist</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" data-group="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <div class="timeline">
+      <article class="job">
+        <header><h3>Bajaj Broking</h3><time>Jan 2023 – Present</time></header>
+        <div class="role">
+          <div class="role-head"><h4>Senior Data Engineer</h4><time>Aug 2025 – Present</time></div>
+          <ul>
+            <li>Built and published a <b>Copilot agent in Microsoft Fabric</b> on a Power BI semantic model, with row-level security so each Relationship Manager sees only their clients, and natural language Q&amp;A in Microsoft Teams.</li>
+            <li>Implemented <b>CDC on MS SQL Server</b> with Kafka streaming, reducing query load on the transactional database by 40–60%.</li>
+            <li>Deployed an <b>AI agent on AWS</b> that monitors ETL pipelines and flags failures, anomalies and bottlenecks.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="role-head"><h4>Data Engineer</h4><time>Jul 2023 – Jul 2025</time></div>
+          <ul>
+            <li>Architected an <b>AWS data lake</b> on Hudi, Iceberg and Parquet, with encryption and governance controls for PII.</li>
+            <li>Built a monitoring solution with <b>Grafana, Fluentd and Elasticsearch</b>: reports 80% faster to create, API performance up 40%.</li>
+            <li>Developed the ETL framework for a <b>Customer Data Platform</b> using Glue, S3 and Athena, and led vendor pipeline integration into the lakehouse.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="role-head"><h4>Data Engineer Intern</h4><time>Jan 2023 – Jun 2023</time></div>
+          <ul>
+            <li>Built a <b>PII discovery</b> tool for names, phone numbers, emails, Aadhaar and PAN, with encryption aligned to DPDP regulations.</li>
+            <li>Raised campaign CTR by 18–35% with real-time engagement systems, and lifted retention 12% with RFM segmentation.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <header><h3>Persistent Systems</h3><time>May 2022 – Jun 2022 · 2 mos</time></header>
+        <p class="role-sub">Internship · Martian Summer Internship Program</p>
+        <ul>
+          <li>Took part in a structured learning program covering key areas of computer science.</li>
+          <li>Prepared for and completed assessments that tested understanding and application of the material.</li>
+          <li>Finished all assigned modules and assessments, showing a strong grasp of the concepts.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="sub">Articles</h3>
+    <div class="articles-grid">
+    <a class="feature" href="articles/cdc-to-lakehouse.html" target="_blank" rel="noopener">
+      <div>
+        <span class="tag">Data engineering · 5 min read</span>
+        <h3>Streaming database changes into a lakehouse with CDC</h3>
+        <p>A general overview of how Debezium, Kafka and a lakehouse keep heavy reads off your production database.</p>
+        <ul class="chips"><li>CDC</li><li>Debezium</li><li>Kafka</li><li>Parquet</li><li>Apache Iceberg</li></ul>
+      </div>
+      <span class="btn sm">Read article</span>
+    </a>
+    <a class="feature" href="articles/table-formats.html" target="_blank" rel="noopener">
+      <div>
+        <span class="tag">Data engineering &middot; 6 min read</span>
+        <h3>Parquet vs Iceberg vs Hudi: picking a table format</h3>
+        <p>What an open table format adds over plain files, how Iceberg and Hudi differ, and a simple guide to picking one.</p>
+        <ul class="chips"><li>Parquet</li><li>Apache Iceberg</li><li>Apache Hudi</li><li>Lakehouse</li></ul>
+      </div>
+      <span class="btn sm">Read article</span>
+    </a>
+    </div>
+
+    <h3 class="sub">Projects</h3>
+    <div class="grid">
+      <article class="proj"><h3>Real-time Data Streaming Pipeline</h3><p>End-to-end streaming pipeline: Airflow schedules the fetching of mock user data from a public API, Kafka streams it, Spark processes it in real time and writes it to Cassandra. Everything runs in Docker.</p><ul class="chips"><li>Airflow</li><li>Kafka</li><li>Spark</li><li>Cassandra</li><li>Docker</li></ul><a href="https://github.com/undiscovered-genius/Realtime_Data_Streaming_Project1" target="_blank" rel="noopener">View on GitHub</a></article>
+      <article class="proj"><h3>AR Quiz</h3><p>Quiz app that uses face tracking to lock answer options based on the player's facial movements.</p><ul class="chips"><li>Python</li><li>Flutter</li><li>MediaPipe</li></ul></article>
+      <article class="proj"><h3>Heart Disease Prediction</h3><p>Android app with an ML model that predicts heart disease risk at 81.9% accuracy and gives health tips.</p><ul class="chips"><li>Android</li><li>ML</li></ul><a href="https://github.com/undiscovered-genius/Heart-Disease-Prediction-App" target="_blank" rel="noopener">View on GitHub</a></article>
+      <article class="proj"><h3>Covid Tracker</h3><p>Daily cases, recoveries and vaccination stats for India and the world, plus vaccination centres with open slots.</p><ul class="chips"><li>Android</li><li>REST APIs</li></ul><a href="https://github.com/undiscovered-genius/Covid-Tracker" target="_blank" rel="noopener">View on GitHub</a></article>
+      <article class="proj"><h3>Quizone</h3><p>Web platform for running secure, interactive online assessments for institutions and companies.</p><ul class="chips"><li>Web</li></ul><a href="https://github.com/undiscovered-genius/Quizone-Web-App" target="_blank" rel="noopener">View on GitHub</a></article>
+      <article class="proj"><h3>Akshaya Patra Donation App</h3><p>Donation app with Razorpay payment integration.</p><ul class="chips"><li>Android</li><li>Razorpay</li></ul><a href="https://github.com/undiscovered-genius/Akshaya-Patra-Donation-App" target="_blank" rel="noopener">View on GitHub</a></article>
+    </div>
+    <p style="margin-top:16px"><a href="https://github.com/undiscovered-genius" target="_blank" rel="noopener"><b>See all repositories on GitHub</b></a></p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Hit me up if you want to chat about</h2>
+      <ul class="chips"><li>Data engineering</li><li>Real-time ETL pipelines</li><li>AWS lakehouse design</li><li>Kafka and CDC</li><li>AI agents on data</li></ul>
+      <a class="btn" href="mailto:ayushksingh7@gmail.com" target="_blank" rel="noopener">ayushksingh7@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer class="foot">
+    <span>© <span id="yr">2026</span> Ayush Kumar Singh</span>
+    <img src="https://hits.sh/undiscovered-genius.github.io/portfolio.svg?label=Visitors&color=ff9f1c&labelColor=1c1330" alt="Visitor count" height="24" loading="lazy" onerror="this.remove()">
+    <nav><a href="#work">Projects</a><a href="#about">About</a><a href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener">Resume</a></nav>
+  </footer>
+</div>
+
+<button class="chat-fab" id="chat-fab" aria-label="Chat with Ayush's assistant" aria-expanded="false"><i class="fas fa-comment-dots"></i></button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="Chat">
+  <div class="chat-top"><img src="images/profile.jpg" alt=""><div>Ayush<small>Ask me about his work</small></div></div>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form class="chat-form" id="chat-form" autocomplete="off"><input id="chat-input" maxlength="160" placeholder="iMessage" aria-label="Type a message"><button aria-label="Send"><i class="fas fa-arrow-up"></i></button></form>
+</div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Section filter: All / About / Work
+const buttons = document.querySelectorAll('.filters button');
+buttons.forEach(b => b.addEventListener('click', () => {
+  const f = b.dataset.filter;
+  buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('[data-group]').forEach(s => { s.hidden = !(f === 'all' || s.dataset.group === f); });
+  window.scrollTo({ top: 0 });
+}));
+
+// Dark mode (remembers choice, falls back to system setting)
+const root = document.documentElement, tbtn = document.getElementById('theme');
+let saved = null;
+try { saved = localStorage.getItem('theme'); } catch (e) {}
+const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+function apply(d){
+  root.setAttribute('data-theme', d ? 'dark' : 'light');
+  tbtn.innerHTML = d ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+}
+apply(dark);
+tbtn.addEventListener('click', () => {
+  const d = root.getAttribute('data-theme') !== 'dark';
+  apply(d);
+  try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+});
+
+// Chat assistant (scripted, no server needed)
+const MAIL='mailto:ayushksingh7@gmail.com', PDF='data/Ayush_Kumar_Singh_-_DE.pdf';
+const MENU=['Availability','Experience','Skills','Projects','Article','Testimonial','Hobbies','Music','Resume','Contact'];
+const replies=[
+ [/resume|\bcv\b/,{t:"Here's Ayush's resume.",a:[PDF,'Open PDF']}],
+ [/article|blog|cdc|debezium|wrote|writing|iceberg|hudi|table format/,{t:"Ayush wrote two short articles: one on streaming database changes into a lakehouse with CDC, and one comparing Parquet, Iceberg and Hudi table formats.",a:['articles/cdc-to-lakehouse.html','Read article']}],
+ [/open to|available|availab|remote|hybrid|on-?site|office|relocat|notice|opportunit|looking for|hiring/,{t:"Ayush is open to Data Engineer roles: remote, hybrid or on-site. For details like notice period or relocation, email him directly.",a:[MAIL,'ayushksingh7@gmail.com']}],
+ [/linkedin/,{t:"Here's Ayush on LinkedIn.",a:['https://www.linkedin.com/in/-ayush-kumar-singh/','Open LinkedIn']}],
+ [/hire|contact|email|reach|mail|talk|connect/,{t:"The best way to reach Ayush is email.",a:[MAIL,'ayushksingh7@gmail.com']}],
+ [/testimonial|recommend|colleague|reference|feedback|say about|says about/,{t:"A former colleague, Harish Yarlagadda (AI Decision Scientist at Accenture Strategy & Consulting), recommends Ayush for his strong data engineering skills, reliability and problem solving. The full note is in the About section."}],
+ [/music|song|playlist|gaane|listen/,{t:"Ayush's playlist, Gaane, is in the About section. Press play there for a random song."}],
+ [/hobb|free time|outside work|\bfun\b|\bgam(e|es|ing|er)\b|ps5|harry|potter|reading|books?|football|badminton|sports?|\bplay/,{t:"Outside work, Ayush plays PC and PS5 games, reads Harry Potter books, and plays football and badminton."}],
+ [/working on|currently|right now|these days|learning/,{t:"Right now he's working on Copilot agents in Microsoft Fabric that answer questions from Power BI data, real-time CDC pipelines on Kafka, and AI agents that monitor ETL pipelines on AWS."}],
+ [/project|github|\bapps?\b|built/,{t:"Ayush has built a real-time data streaming pipeline (Airflow, Kafka, Spark, Cassandra), an AR quiz app, a heart disease predictor, a Covid tracker, Quizone and more. All of it is on GitHub.",a:['https://github.com/undiscovered-genius','View GitHub']}],
+ [/skill|tool|tech|stack|language|python|aws|cloud|kafka|spark|database|sql/,{t:"Streaming: Kafka and CDC. Cloud: AWS (S3, Glue, Lambda, Athena). Lakehouse: Hudi, Iceberg, Spark, Parquet. Databases: MSSQL, MySQL, PostgreSQL, MongoDB, Elasticsearch, Redis. Languages: Python, PySpark, Go, R. AI: agents, TensorFlow, PyTorch. Monitoring: Grafana, Fluentd. The full list is in the Skills section."}],
+ [/experience|work|job|career|bajaj|intern|role|persistent|martian|senior/,{t:"Ayush joined Bajaj Broking in Jan 2023 as a Data Engineer Intern, became a Data Engineer in Jul 2023 and a Senior Data Engineer in Aug 2025. In summer 2022 he did an internship at Persistent Systems through the Martian Summer Internship Program."}],
+ [/\bai\b|agent|copilot|fabric/,{t:"He built a Copilot agent in Microsoft Fabric that answers questions from Power BI data with row-level security, and an AI agent on AWS that monitors ETL pipelines."}],
+ [/education|college|study|degree|university|honours|honors/,{t:"B.Tech in Computer Science and Engineering from Symbiosis Institute of Technology, 2019 to 2023, with Honours in Data Science."}],
+ [/award|achievement|recogni|super hero/,{t:"Ayush received the Super Heroes Award at Bajaj Broking for consistently exceeding expectations."}],
+ [/where|location|live|pune|city|based/,{t:"Ayush is based in Pune, India, and open to remote, hybrid or on-site roles."}],
+ [/thank|thanks|bye|awesome|great|cool/,{t:"You're welcome{name}! Ask me anything else about Ayush, or email him if you'd like to talk."}],
+ [/who is|who's|who are|tell me about|introduce|about ayush|about him|yourself/,{t:"Ayush is a Senior Data Engineer at Bajaj Broking in Pune. He builds real-time and batch data platforms, AWS lakehouses and AI agents for fintech."}],
+ [/\b(hi|hii|hello|hey)\b/,{t:"Hii{name}! You can ask me about Ayush's work, skills, projects, his article or what he does outside work."}]
+];
+const fallback={t:"Sorry{name}, I'm a small scripted assistant and didn't catch that. Try a button below, or email Ayush directly.",a:[MAIL,'Email Ayush']};
+const chatEl=document.getElementById('chat'), fab=document.getElementById('chat-fab'), log=document.getElementById('chat-log'),
+      cform=document.getElementById('chat-form'), cinput=document.getElementById('chat-input'), quick=document.getElementById('quick');
+let step=0, visitor='';
+
+function add(text,cls,link){
+  const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text;
+  if(link){ d.append(' '); const a=document.createElement('a'); a.href=link[0]; a.textContent=link[1]; a.target='_blank'; a.rel='noopener'; d.append(a); }
+  log.append(d); log.scrollTop=log.scrollHeight;
+}
+function say(text,link){ setTimeout(()=>add(text,'in',link),450); }
+function setQuick(labels){
+  quick.replaceChildren();
+  labels.forEach(l=>{ const b=document.createElement('button'); b.type='button'; b.textContent=l; if(l==='Availability') b.className='main'; b.onclick=()=>send(l); quick.append(b); });
+}
+function cleanName(t){
+  const w=t.replace(/^(hi|hii|hello|hey)[,!\s]*/i,'').replace(/^(my name is|i am|i'm|im|it's|its|this is|call me)\s+/i,'')
+           .replace(/[^\p{L}\p{M} .'-]/gu,'').trim().split(/\s+/)[0]||'';
+  return w ? w[0].toUpperCase()+w.slice(1,30) : '';
+}
+function send(text){
+  add(text,'out');
+  if(step===0){ step=1; setQuick([]); say("What's your name?"); return; }
+  if(step===1){
+    visitor=cleanName(text); step=2;
+    say('Nice to have you here'+(visitor?', '+visitor:'')+"! Enjoy the portfolio! You can ask me about Ayush's work, skills, projects, his article or what he does outside work.");
+    setTimeout(()=>setQuick(MENU),450);
+    return;
+  }
+  const hit=replies.find(r=>r[0].test(text.toLowerCase())); const r=hit?hit[1]:fallback;
+  say(r.t.replace('{name}',visitor?', '+visitor:''),r.a);
+}
+function toggleChat(open){
+  chatEl.hidden=!open; fab.setAttribute('aria-expanded',open);
+  fab.innerHTML=open?'<i class="fas fa-times"></i>':'<i class="fas fa-comment-dots"></i>';
+  if(open){
+    if(!log.children.length){ add('Hii! Glad to see you here, we should connect!','in'); setQuick(['Yes, definitely!']); }
+    cinput.focus();
+  }
+}
+fab.addEventListener('click',()=>toggleChat(chatEl.hidden));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!chatEl.hidden) toggleChat(false); });
+cform.addEventListener('submit',e=>{ e.preventDefault(); const q=cinput.value.trim(); if(q){ cinput.value=''; send(q); } });
+
+// Random song from my YouTube playlist (loads the YouTube player only after the first click)
+const PLAYLIST_ID='PLw92K5MHyi9FZ7uSeS-VPALfrCvuWwRyI';
+const pToggle=document.getElementById('p-toggle'), pNext=document.getElementById('p-next'),
+      np=document.getElementById('np'), ytWrap=document.getElementById('yt-wrap');
+let yt=null, ytReady=false, ytLoading=false, wantPlay=false, tries=0, errs=0, last=-1, shuffled=false, title='';
+const setBtn=(icon,label)=>{ pToggle.innerHTML='<i class="fas fa-'+icon+'"></i>'; pToggle.setAttribute('aria-label',label); };
+
+function fail(){
+  np.textContent = location.protocol==='file:'
+    ? "The player needs the page to be opened from a web address, not as a local file. Use Open playlist for now."
+    : "Couldn't play the playlist here. Use Open playlist instead.";
+  setBtn('play','Play a random song'); ytWrap.hidden=true; ytLoading=false; ytReady=false; yt=null;
+}
+function loadYT(){
+  if(ytLoading) return; ytLoading=true;
+  np.textContent='Loading…'; ytWrap.hidden=false;
+  window.onYouTubeIframeAPIReady=()=>{
+    yt=new YT.Player('yt',{
+      height:'204', width:'100%',
+      playerVars:Object.assign({listType:'playlist', list:PLAYLIST_ID, playsinline:1, rel:0}, location.protocol.startsWith('http')?{origin:location.origin}:{}),
+      events:{ onReady:()=>{ ytReady=true; if(wantPlay) pickRandom(); }, onStateChange:onState, onError:onErr }
+    });
+  };
+  const tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; tag.onerror=fail; document.head.appendChild(tag);
+}
+function pickRandom(){
+  const ids=yt.getPlaylist();
+  if(!ids||!ids.length){ if(++tries<15) return setTimeout(pickRandom,400); return fail(); }
+  let i; do{ i=Math.floor(Math.random()*ids.length); }while(ids.length>1&&i===last);
+  last=i; yt.playVideoAt(i);
+  setTimeout(()=>{ const st=yt&&yt.getPlayerState&&yt.getPlayerState(); if(st===-1||st===5) np.textContent='Tap the play button to start.'; },3000);
+}
+function onState(e){
+  const S=YT.PlayerState;
+  if(e.data===S.PLAYING){
+    title=(yt.getVideoData().title)||'';
+    np.textContent='Now playing: '+title; setBtn('pause','Pause'); pNext.hidden=false; errs=0;
+    if(!shuffled){ shuffled=true; yt.setShuffle(true); }   // later songs are random too
+  } else if(e.data===S.PAUSED){
+    np.textContent='Paused: '+title; setBtn('play','Resume');
+  }
+}
+function onErr(e){
+  if(e&&e.data===153){ fail(); return; }   // player configuration error: trying other songs won't help
+  // most often: this song's owner doesn't allow embedding. Try another one.
+  if(++errs<=3){ np.textContent="That song can't play here, trying another…"; return pickRandom(); }
+  fail();
+}
+pToggle.addEventListener('click',()=>{
+  if(!yt||!ytReady){ wantPlay=true; loadYT(); return; }
+  const st=yt.getPlayerState();
+  if(st===YT.PlayerState.PLAYING) yt.pauseVideo();
+  else if(st===YT.PlayerState.PAUSED) yt.playVideo();
+  else pickRandom();
+});
+pNext.addEventListener('click',()=>{ errs=0; pickRandom(); });
+</script>
+</body>
+</html>

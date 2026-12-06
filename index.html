@@ -155,6 +155,14 @@ footer.foot{padding:40px 0;display:flex;justify-content:space-between;flex-wrap:
 footer.foot nav{display:flex;gap:20px}
 footer.foot a{text-decoration:none;font-weight:500}
 
+button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:pointer}
+.menu{position:relative;display:inline-block}
+.menu-list{position:absolute;top:calc(100% + 8px);left:0;z-index:70;min-width:260px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:8px;display:grid;gap:4px}
+.menu.right .menu-list{left:auto;right:0}
+.menu-list a{display:block;text-decoration:none;padding:10px 14px;border-radius:10px;line-height:1.35}
+.menu-list a:hover,.menu-list a:focus-visible{background:var(--chip)}
+.menu-list b{display:block}
+.menu-list small{color:var(--muted);font-size:13px}
 .chat-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:var(--accent);color:var(--accent-ink);font-size:24px;cursor:pointer;display:grid;place-items:center}
 .chat-fab:hover{transform:translateY(-2px)}
 .chat{position:fixed;right:20px;bottom:92px;z-index:60;width:min(360px,calc(100vw - 40px));height:min(580px,calc(100vh - 120px));background:var(--card);border:2px solid var(--ink);border-radius:24px;display:flex;flex-direction:column;overflow:hidden}
@@ -187,7 +195,7 @@ footer.foot a{text-decoration:none;font-weight:500}
 @media (max-width:600px){
   .grid{grid-template-columns:1fr}
   .filters button{padding:8px 12px}
-  .btn.sm{display:none}
+  .tools .menu{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.dot{animation:none}}
 </style>
@@ -207,7 +215,13 @@ footer.foot a{text-decoration:none;font-weight:500}
       <a class="ico soc" href="https://github.com/undiscovered-genius" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
       <a class="ico soc" href="mailto:ayushksingh7@gmail.com" aria-label="Email" target="_blank" rel="noopener"><i class="fas fa-envelope"></i></a>
       <button class="ico" id="theme" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
-      <a class="btn sm" href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener">Resume</a>
+      <span class="menu right">
+        <button class="btn sm" type="button" aria-haspopup="true" aria-expanded="false">Resume <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="menu-list" hidden>
+          <a href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener"><b>Data Engineer resume</b><small>Pipelines, streaming, lakehouse</small></a>
+          <a href="data/Ayush_Kumar_Singh_-_AI.pdf" target="_blank" rel="noopener"><b>AI Engineer resume</b><small>Agents, ML, GenAI</small></a>
+        </div>
+      </span>
     </div>
   </div>
 </header>
@@ -216,11 +230,17 @@ footer.foot a{text-decoration:none;font-weight:500}
 <section class="hero" id="home">
   <div class="wrap">
     <div>
-      <div class="status"><span class="dot"></span>Open to Data Engineer roles · Remote, hybrid or on-site</div>
+      <div class="status"><span class="dot"></span>Open to Data Engineer and AI Engineer roles · Remote, hybrid or on-site</div>
       <h1>Hi, I'm Ayush. I build data pipelines that keep fintech running.</h1>
       <p>Data Engineer in Pune with 3.5+ years of experience in real-time streaming, AWS lakehouses and AI agents that work on top of company data.</p>
       <div class="cta">
-        <a class="btn" href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener">Download resume</a>
+        <span class="menu">
+        <button class="btn" type="button" aria-haspopup="true" aria-expanded="false">Download resume <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="menu-list" hidden>
+          <a href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener"><b>Data Engineer resume</b><small>Pipelines, streaming, lakehouse</small></a>
+          <a href="data/Ayush_Kumar_Singh_-_AI.pdf" target="_blank" rel="noopener"><b>AI Engineer resume</b><small>Agents, ML, GenAI</small></a>
+        </div>
+      </span>
         <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
     </div>
@@ -287,7 +307,7 @@ footer.foot a{text-decoration:none;font-weight:500}
       <div class="skill"><h4>Lakehouse &amp; Frameworks</h4><ul class="chips"><li>Apache Hudi</li><li>Apache Iceberg</li><li>Apache Spark</li><li>Parquet</li><li>Docker</li><li>Jupyter</li></ul></div>
       <div class="skill"><h4>Databases</h4><ul class="chips"><li>MSSQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Elasticsearch</li><li>Redis</li></ul></div>
       <div class="skill"><h4>Languages</h4><ul class="chips"><li>Python</li><li>PySpark</li><li>Go</li><li>R</li></ul></div>
-      <div class="skill"><h4>Machine Learning &amp; AI</h4><ul class="chips"><li>AI agents</li><li>Microsoft Fabric agent</li><li>TensorFlow</li><li>PyTorch</li><li>Scikit-learn</li><li>Keras</li><li>XGBoost</li><li>Deep learning</li></ul></div>
+      <div class="skill"><h4>Machine Learning &amp; AI</h4><ul class="chips"><li>AI agents</li><li>Generative AI</li><li>Embeddings</li><li>Vector databases</li><li>Microsoft Fabric agent</li><li>TensorFlow</li><li>PyTorch</li><li>Scikit-learn</li><li>Keras</li><li>XGBoost</li><li>Deep learning</li></ul></div>
       <div class="skill"><h4>Monitoring &amp; Tools</h4><ul class="chips"><li>Grafana</li><li>Fluentd</li><li>Elasticsearch</li><li>NGINX</li><li>Git</li></ul></div>
       <div class="skill"><h4>Soft Skills</h4><ul class="chips"><li>Cross-functional collaboration</li><li>Problem solving</li><li>Stakeholder communication</li><li>Technical leadership</li></ul></div>
     </div>
@@ -409,7 +429,7 @@ footer.foot a{text-decoration:none;font-weight:500}
   <footer class="foot">
     <span>© <span id="yr">2026</span> Ayush Kumar Singh</span>
     <img src="https://hits.sh/undiscovered-genius.github.io/portfolio.svg?label=Visitors&color=ff9f1c&labelColor=1c1330" alt="Visitor count" height="24" loading="lazy" onerror="this.remove()">
-    <nav><a href="#work">Projects</a><a href="#about">About</a><a href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener">Resume</a></nav>
+    <nav><a href="#work">Projects</a><a href="#about">About</a><a href="data/Ayush_Kumar_Singh_-_DE.pdf" target="_blank" rel="noopener">Resume (DE)</a><a href="data/Ayush_Kumar_Singh_-_AI.pdf" target="_blank" rel="noopener">Resume (AI)</a></nav>
   </footer>
 </div>
 
@@ -450,12 +470,12 @@ tbtn.addEventListener('click', () => {
 });
 
 // Chat assistant (scripted, no server needed)
-const MAIL='mailto:ayushksingh7@gmail.com', PDF='data/Ayush_Kumar_Singh_-_DE.pdf';
+const MAIL='mailto:ayushksingh7@gmail.com', PDF_DE='data/Ayush_Kumar_Singh_-_DE.pdf', PDF_AI='data/Ayush_Kumar_Singh_-_AI.pdf';
 const MENU=['Availability','Experience','Skills','Projects','Article','Testimonial','Hobbies','Music','Resume','Contact'];
 const replies=[
- [/resume|\bcv\b/,{t:"Here's Ayush's resume.",a:[PDF,'Open PDF']}],
+ [/resume|\bcv\b/,{t:"Ayush has two resumes. Pick the one that fits the role:",a:[[PDF_DE,'Data Engineer resume'],[PDF_AI,'AI Engineer resume']]}],
  [/article|blog|cdc|debezium|wrote|writing|iceberg|hudi|table format/,{t:"Ayush wrote two short articles: one on streaming database changes into a lakehouse with CDC, and one comparing Parquet, Iceberg and Hudi table formats.",a:['articles/cdc-to-lakehouse.html','Read article']}],
- [/open to|available|availab|remote|hybrid|on-?site|office|relocat|notice|opportunit|looking for|hiring/,{t:"Ayush is open to Data Engineer roles: remote, hybrid or on-site. For details like notice period or relocation, email him directly.",a:[MAIL,'ayushksingh7@gmail.com']}],
+ [/open to|available|availab|remote|hybrid|on-?site|office|relocat|notice|opportunit|looking for|hiring/,{t:"Ayush is open to Data Engineer and AI Engineer roles: remote, hybrid or on-site. For details like notice period or relocation, email him directly.",a:[MAIL,'ayushksingh7@gmail.com']}],
  [/linkedin/,{t:"Here's Ayush on LinkedIn.",a:['https://www.linkedin.com/in/-ayush-kumar-singh/','Open LinkedIn']}],
  [/hire|contact|email|reach|mail|talk|connect/,{t:"The best way to reach Ayush is email.",a:[MAIL,'ayushksingh7@gmail.com']}],
  [/testimonial|recommend|colleague|reference|feedback|say about|says about/,{t:"A former colleague, Harish Yarlagadda (AI Decision Scientist at Accenture Strategy & Consulting), recommends Ayush for his strong data engineering skills, reliability and problem solving. The full note is in the About section."}],
@@ -463,7 +483,7 @@ const replies=[
  [/hobb|free time|outside work|\bfun\b|\bgam(e|es|ing|er)\b|ps5|harry|potter|reading|books?|football|badminton|sports?|\bplay/,{t:"Outside work, Ayush plays PC and PS5 games, reads Harry Potter books, and plays football and badminton."}],
  [/working on|currently|right now|these days|learning/,{t:"Right now he's working on Copilot agents in Microsoft Fabric that answer questions from Power BI data, real-time CDC pipelines on Kafka, and AI agents that monitor ETL pipelines on AWS."}],
  [/project|github|\bapps?\b|built/,{t:"Ayush has built a real-time data streaming pipeline (Airflow, Kafka, Spark, Cassandra), an AR quiz app, a heart disease predictor, a Covid tracker, Quizone and more. All of it is on GitHub.",a:['https://github.com/undiscovered-genius','View GitHub']}],
- [/skill|tool|tech|stack|language|python|aws|cloud|kafka|spark|database|sql/,{t:"Streaming: Kafka and CDC. Cloud: AWS (S3, Glue, Lambda, Athena). Lakehouse: Hudi, Iceberg, Spark, Parquet. Databases: MSSQL, MySQL, PostgreSQL, MongoDB, Elasticsearch, Redis. Languages: Python, PySpark, Go, R. AI: agents, TensorFlow, PyTorch. Monitoring: Grafana, Fluentd. The full list is in the Skills section."}],
+ [/skill|tool|tech|stack|language|python|aws|cloud|kafka|spark|database|sql/,{t:"Streaming: Kafka and CDC. Cloud: AWS (S3, Glue, Lambda, Athena). Lakehouse: Hudi, Iceberg, Spark, Parquet. Databases: MSSQL, MySQL, PostgreSQL, MongoDB, Elasticsearch, Redis. Languages: Python, PySpark, Go, R. AI: agents, generative AI, embeddings, vector databases, TensorFlow, PyTorch. Monitoring: Grafana, Fluentd. The full list is in the Skills section."}],
  [/experience|work|job|career|bajaj|intern|role|persistent|martian|senior/,{t:"Ayush joined Bajaj Broking in Jan 2023 as a Data Engineer Intern, became a Data Engineer in Jul 2023 and a Senior Data Engineer in Aug 2025. In summer 2022 he did an internship at Persistent Systems through the Martian Summer Internship Program."}],
  [/\bai\b|agent|copilot|fabric/,{t:"He built a Copilot agent in Microsoft Fabric that answers questions from Power BI data with row-level security, and an AI agent on AWS that monitors ETL pipelines."}],
  [/education|college|study|degree|university|honours|honors/,{t:"B.Tech in Computer Science and Engineering from Symbiosis Institute of Technology, 2019 to 2023, with Honours in Data Science."}],
@@ -480,7 +500,7 @@ let step=0, visitor='';
 
 function add(text,cls,link){
   const d=document.createElement('div'); d.className='msg '+cls; d.textContent=text;
-  if(link){ d.append(' '); const a=document.createElement('a'); a.href=link[0]; a.textContent=link[1]; a.target='_blank'; a.rel='noopener'; d.append(a); }
+  if(link){ (Array.isArray(link[0])?link:[link]).forEach(l=>{ d.append(' '); const a=document.createElement('a'); a.href=l[0]; a.textContent=l[1]; a.target='_blank'; a.rel='noopener'; d.append(a); }); }
   log.append(d); log.scrollTop=log.scrollHeight;
 }
 function say(text,link){ setTimeout(()=>add(text,'in',link),450); }
@@ -573,6 +593,16 @@ pToggle.addEventListener('click',()=>{
   else pickRandom();
 });
 pNext.addEventListener('click',()=>{ errs=0; pickRandom(); });
+
+// Resume dropdown menus
+function closeMenus(){ document.querySelectorAll('.menu').forEach(m=>{ m.querySelector('.menu-list').hidden=true; m.querySelector('button').setAttribute('aria-expanded','false'); }); }
+document.querySelectorAll('.menu').forEach(m=>{
+  const b=m.querySelector('button'), l=m.querySelector('.menu-list');
+  b.addEventListener('click',e=>{ e.stopPropagation(); const willOpen=l.hidden; closeMenus(); l.hidden=!willOpen; b.setAttribute('aria-expanded',String(willOpen)); if(willOpen) l.querySelector('a').focus(); });
+  l.addEventListener('click',()=>closeMenus());
+});
+document.addEventListener('click',e=>{ if(!e.target.closest('.menu')) closeMenus(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeMenus(); });
 </script>
 </body>
 </html>
