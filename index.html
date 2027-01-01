@@ -162,6 +162,9 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:poin
 .menu-list a{display:block;text-decoration:none;padding:10px 14px;border-radius:10px;line-height:1.35}
 .menu-list a:hover,.menu-list a:focus-visible{background:var(--chip)}
 .menu-list b{display:block}
+.menu.mob-only{display:none}
+.menu-list .lnk i{width:22px;text-align:center;margin-right:6px}
+.menu.compact .menu-list{min-width:200px}
 .menu-list small{color:var(--muted);font-size:13px}
 .chat-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:var(--accent);color:var(--accent-ink);font-size:24px;cursor:pointer;display:grid;place-items:center}
 .chat-fab:hover{transform:translateY(-2px)}
@@ -190,13 +193,20 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:poin
   .grid{grid-template-columns:1fr 1fr}
   .articles-grid{grid-template-columns:1fr}
   .tools .ico.soc{display:none}
+  .menu.mob-only{display:inline-block}
   .skills,.life{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   .grid{grid-template-columns:1fr}
   .filters button{padding:8px 12px}
-  .tools .menu{display:none}
+  .tools .menu:not(.mob-only){display:none}
+  .bar{gap:8px}
+  .logo{width:38px;height:38px;font-size:20px}
+  .filters button{font-size:14px;padding:8px 10px}
+  .tools{gap:6px}
+  .ico{width:36px;height:36px}
 }
+@media (max-width:340px){.logo{display:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.dot{animation:none}}
 </style>
 </head>
@@ -214,6 +224,14 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:poin
       <a class="ico soc" href="https://www.linkedin.com/in/-ayush-kumar-singh/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a>
       <a class="ico soc" href="https://github.com/undiscovered-genius" aria-label="GitHub" target="_blank" rel="noopener"><i class="fab fa-github"></i></a>
       <a class="ico soc" href="mailto:ayushksingh7@gmail.com" aria-label="Email" target="_blank" rel="noopener"><i class="fas fa-envelope"></i></a>
+      <span class="menu right compact mob-only">
+        <button class="ico" type="button" aria-haspopup="true" aria-expanded="false" aria-label="LinkedIn, GitHub and email links"><i class="fas fa-ellipsis-h" aria-hidden="true"></i></button>
+        <div class="menu-list" hidden>
+          <a class="lnk" href="https://www.linkedin.com/in/-ayush-kumar-singh/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn</a>
+          <a class="lnk" href="https://github.com/undiscovered-genius" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+          <a class="lnk" href="mailto:ayushksingh7@gmail.com" target="_blank" rel="noopener"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
+        </div>
+      </span>
       <button class="ico" id="theme" aria-label="Toggle dark mode"><i class="fas fa-moon"></i></button>
       <span class="menu right">
         <button class="btn sm" type="button" aria-haspopup="true" aria-expanded="false">Resume <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
@@ -232,7 +250,7 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:poin
     <div>
       <div class="status"><span class="dot"></span>Open to Data Engineer and AI Engineer roles · Remote, hybrid or on-site</div>
       <h1>Hi, I'm Ayush. I build data pipelines that keep fintech running.</h1>
-      <p>Data Engineer in Pune with 3.5+ years of experience in real-time streaming, AWS lakehouses and AI agents that work on top of company data.</p>
+      <p>Data Engineer in Pune with 3.5+ years of experience in real-time streaming, AWS and Databricks lakehouses, and AI agents that work on top of company data.</p>
       <div class="cta">
         <span class="menu">
         <button class="btn" type="button" aria-haspopup="true" aria-expanded="false">Download resume <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
@@ -254,7 +272,7 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:poin
     <div class="bento">
       <div class="box b-bio">
         <h3>Senior Data Engineer at Bajaj Broking</h3>
-        <p>I started as a self-taught mobile developer and moved into data engineering during my internship at Bajaj Broking. Today I design change data capture pipelines, AWS data lakes with Hudi and Iceberg, PII and DPDP compliance controls, and Copilot agents that let teams ask questions of their data in plain language.</p>
+        <p>I started as a self-taught mobile developer and moved into data engineering during my internship at Bajaj Broking. Today I design change data capture pipelines, AWS data lakes with Hudi and Iceberg, Databricks pipelines on Delta Lake, PII and DPDP compliance controls, and Copilot agents that let teams ask questions of their data in plain language.</p>
       </div>
       <div class="box b-loc">
         <svg viewBox="0 0 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -302,9 +320,9 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:poin
 
     <h3 class="sub">Skills</h3>
     <div class="skills">
-      <div class="skill"><h4>Data Engineering &amp; Streaming</h4><ul class="chips"><li>Apache Kafka</li><li>Change Data Capture (CDC)</li><li>Real-time streaming pipelines</li><li>Batch pipelines</li><li>Data modeling</li></ul></div>
+      <div class="skill"><h4>Data Engineering &amp; Streaming</h4><ul class="chips"><li>Apache Kafka</li><li>Change Data Capture (CDC)</li><li>Real-time streaming pipelines</li><li>Batch pipelines</li><li>Medallion architecture</li><li>Data modeling</li></ul></div>
       <div class="skill"><h4>AWS &amp; Cloud</h4><ul class="chips"><li>AWS</li><li>S3</li><li>Glue</li><li>Lambda</li><li>API Gateway</li><li>SNS</li><li>Athena</li><li>KMS</li><li>IAM</li><li>EventBridge</li></ul></div>
-      <div class="skill"><h4>Lakehouse &amp; Frameworks</h4><ul class="chips"><li>Apache Hudi</li><li>Apache Iceberg</li><li>Apache Spark</li><li>Parquet</li><li>Docker</li><li>Jupyter</li></ul></div>
+      <div class="skill"><h4>Lakehouse &amp; Frameworks</h4><ul class="chips"><li>Databricks</li><li>Delta Lake</li><li>Apache Hudi</li><li>Apache Iceberg</li><li>Apache Spark</li><li>Parquet</li><li>Docker</li><li>Jupyter</li></ul></div>
       <div class="skill"><h4>Databases</h4><ul class="chips"><li>MSSQL</li><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Elasticsearch</li><li>Redis</li></ul></div>
       <div class="skill"><h4>Languages</h4><ul class="chips"><li>Python</li><li>PySpark</li><li>Go</li><li>R</li></ul></div>
       <div class="skill"><h4>Machine Learning &amp; AI</h4><ul class="chips"><li>AI agents</li><li>Generative AI</li><li>Embeddings</li><li>Vector databases</li><li>Microsoft Fabric agent</li><li>TensorFlow</li><li>PyTorch</li><li>Scikit-learn</li><li>Keras</li><li>XGBoost</li><li>Deep learning</li></ul></div>
@@ -349,6 +367,7 @@ button.btn{font-family:inherit;font-size:inherit;line-height:inherit;cursor:poin
           <ul>
             <li>Built and published a <b>Copilot agent in Microsoft Fabric</b> on a Power BI semantic model, with row-level security so each Relationship Manager sees only their clients, and natural language Q&amp;A in Microsoft Teams.</li>
             <li>Implemented <b>CDC on MS SQL Server</b> with Kafka streaming, reducing query load on the transactional database by 40–60%.</li>
+            <li>Developed a <b>batch ETL pipeline on Databricks</b> using PySpark and <b>Delta Lake</b>, processing raw data through a <b>bronze-silver-gold medallion architecture</b> with schema enforcement and MERGE-based upserts for incremental, idempotent loads, orchestrated with <b>Databricks Workflows</b> to deliver analytics-ready tables.</li>
             <li>Deployed an <b>AI agent on AWS</b> that monitors ETL pipelines and flags failures, anomalies and bottlenecks.</li>
           </ul>
         </div>
@@ -483,14 +502,14 @@ const replies=[
  [/hobb|free time|outside work|\bfun\b|\bgam(e|es|ing|er)\b|ps5|harry|potter|reading|books?|football|badminton|sports?|\bplay/,{t:"Outside work, Ayush plays PC and PS5 games, reads Harry Potter books, and plays football and badminton."}],
  [/working on|currently|right now|these days|learning/,{t:"Right now he's working on Copilot agents in Microsoft Fabric that answer questions from Power BI data, real-time CDC pipelines on Kafka, and AI agents that monitor ETL pipelines on AWS."}],
  [/project|github|\bapps?\b|built/,{t:"Ayush has built a real-time data streaming pipeline (Airflow, Kafka, Spark, Cassandra), an AR quiz app, a heart disease predictor, a Covid tracker, Quizone and more. All of it is on GitHub.",a:['https://github.com/undiscovered-genius','View GitHub']}],
- [/skill|tool|tech|stack|language|python|aws|cloud|kafka|spark|database|sql/,{t:"Streaming: Kafka and CDC. Cloud: AWS (S3, Glue, Lambda, Athena). Lakehouse: Hudi, Iceberg, Spark, Parquet. Databases: MSSQL, MySQL, PostgreSQL, MongoDB, Elasticsearch, Redis. Languages: Python, PySpark, Go, R. AI: agents, generative AI, embeddings, vector databases, TensorFlow, PyTorch. Monitoring: Grafana, Fluentd. The full list is in the Skills section."}],
+ [/skill|tool|tech|stack|language|python|aws|cloud|kafka|spark|database|sql/,{t:"Streaming: Kafka and CDC. Cloud: AWS (S3, Glue, Lambda, Athena). Lakehouse: Databricks, Delta Lake, Hudi, Iceberg, Spark, Parquet. Databases: MSSQL, MySQL, PostgreSQL, MongoDB, Elasticsearch, Redis. Languages: Python, PySpark, Go, R. AI: agents, generative AI, embeddings, vector databases, TensorFlow, PyTorch. Monitoring: Grafana, Fluentd. The full list is in the Skills section."}],
  [/experience|work|job|career|bajaj|intern|role|persistent|martian|senior/,{t:"Ayush joined Bajaj Broking in Jan 2023 as a Data Engineer Intern, became a Data Engineer in Jul 2023 and a Senior Data Engineer in Aug 2025. In summer 2022 he did an internship at Persistent Systems through the Martian Summer Internship Program."}],
  [/\bai\b|agent|copilot|fabric/,{t:"He built a Copilot agent in Microsoft Fabric that answers questions from Power BI data with row-level security, and an AI agent on AWS that monitors ETL pipelines."}],
  [/education|college|study|degree|university|honours|honors/,{t:"B.Tech in Computer Science and Engineering from Symbiosis Institute of Technology, 2019 to 2023, with Honours in Data Science."}],
  [/award|achievement|recogni|super hero/,{t:"Ayush received the Super Heroes Award at Bajaj Broking for consistently exceeding expectations."}],
  [/where|location|live|pune|city|based/,{t:"Ayush is based in Pune, India, and open to remote, hybrid or on-site roles."}],
  [/thank|thanks|bye|awesome|great|cool/,{t:"You're welcome{name}! Ask me anything else about Ayush, or email him if you'd like to talk."}],
- [/who is|who's|who are|tell me about|introduce|about ayush|about him|yourself/,{t:"Ayush is a Senior Data Engineer at Bajaj Broking in Pune. He builds real-time and batch data platforms, AWS lakehouses and AI agents for fintech."}],
+ [/who is|who's|who are|tell me about|introduce|about ayush|about him|yourself/,{t:"Ayush is a Senior Data Engineer at Bajaj Broking in Pune. He builds real-time and batch data platforms, AWS and Databricks lakehouses and AI agents for fintech."}],
  [/\b(hi|hii|hello|hey)\b/,{t:"Hii{name}! You can ask me about Ayush's work, skills, projects, his article or what he does outside work."}]
 ];
 const fallback={t:"Sorry{name}, I'm a small scripted assistant and didn't catch that. Try a button below, or email Ayush directly.",a:[MAIL,'Email Ayush']};
